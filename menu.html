@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Дикий Юг — Меню</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        html {
+            overflow-y: auto;           /* обычная прокрутка */
+            scrollbar-gutter: stable;   /* резервируем место под полосу */
+        }
+        @font-face {
+            font-family: 'IntrospectC';
+            src: url('IntrospectC.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'IntrospectC';
+            src: url('IntrospectC.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IntrospectC', 'Inter', sans-serif;
+            background: rgba(255, 224, 179, 0.3);
+            color: #1e1e1e;
+            min-height: 100vh;
+        }
+
+        /* === ШАПКА (полностью как на основной странице) === */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 224, 179, 0.7);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 0.1rem 2rem;
+            border-bottom: 1px solid rgba(184, 124, 46, 0.3);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo-area-nav {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .logo-area-nav:hover { transform: scale(1.02); }
+        .logo-img-nav {
+            height: 100px;
+            width: auto;
+            filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+        }
+        .logo-text-nav {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #b87c2e, #d4af37);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        @media (max-width: 550px) {
+            .logo-text-nav { font-size: 1.1rem; }
+            .logo-img-nav { height: 45px; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            color: #4a4a4a;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: 0.3s ease;
+            padding: 0.3rem 0;
+            position: relative;
+            display: inline-block;
+        }
+        .nav-links a:hover {
+            color: #b87c2e;
+        }
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #b87c2e;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        @media (max-width: 700px) {
+            .navbar {
+                padding: 0.5rem 1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+            .logo-img-nav {
+                height: 45px;
+            }
+        }
+
+        .container {
+            max-width: 1300px;
+            width: 90%;
+            margin: 0 auto;
+            padding: 6rem 1rem 4rem;
+        }
+
+        /* Шапка меню */
+        .menu-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #d4af37;
+        }
+        .menu-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #b87c2e;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 2px;
+        }
+        .menu-header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+            color: #5a4a2e;
+        }
+
+        /* Категории */
+        .category {
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .category h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            padding-left: 15px;
+            border-left: 4px solid #d4af37;
+            color: #b87c2e;
+        }
+
+        /* Сетка товаров */
+        .items-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed rgba(184, 124, 46, 0.2);
+        }
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+        .item-desc {
+            font-size: 0.8rem;
+            color: #7a6548;
+            margin-top: 4px;
+        }
+        .price-volume {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .item-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #b87c2e;
+        }
+        .item-volume {
+            font-size: 0.8rem;
+            color: #8b7358;
+        }
+
+        /* Кнопка назад */
+        .back-button {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        .back-link {
+            display: inline-block;
+            background: #d4af37;
+            color: #1e1e1e;
+            padding: 12px 32px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .back-link:hover {
+            background: #f5c542;
+            transform: scale(1.02);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            color: #7a6548;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(184, 124, 46, 0.3);
+        }
+        .privacy-link {
+            color: #b87c2e;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .privacy-link:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Модальное окно политики конфиденциальности */
+        .privacy-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+        .privacy-modal-content {
+            background: #1e1e1e;
+            padding: 2rem;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 85vh;
+            overflow-y: auto;
+            color: #f0efe7;
+            border: 1px solid #d4af37;
+            position: relative;
+        }
+        .privacy-modal-content h3 {
+            color: #d4af37;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .privacy-modal-content h4 {
+            color: #d4af37;
+            font-size: 1.2rem;
+            margin: 1rem 0 0.5rem 0;
+        }
+        .privacy-modal-content p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+        }
+        .privacy-modal-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .privacy-modal-content li {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        .close-privacy {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #aaa;
+            transition: color 0.2s;
+        }
+        .close-privacy:hover { color: #fff; }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                padding: 5rem 0.5rem 2rem;
+            }
+            .category {
+                padding: 1.2rem;
+            }
+            .menu-header h1 {
+                font-size: 2.5rem;
+            }
+            .item-name {
+                font-size: 0.95rem;
+            }
+            .item-price {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ШАПКА (полностью как на основной странице) -->
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo-area-nav" id="scrollTopBtn">
+            <img class="logo-img-nav" src="IMG_3911.png" alt="Логотип" onerror="this.src='https://placehold.co/200x80/2c2c2c/d4af37?text=Hookah'">
+            <span class="logo-text-nav"></span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Главная</a>
+            <a href="menu.html">Меню</a>
+            <a href="index.html#offers">Акции</a>
+            <a href="index.html#contacts">Контакты</a>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ЧАЙ -->
+    <div class="category">
+        <h2>Дикий чай</h2>
+        <div class="items-grid">
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Сенча, Ассам, Молочный улун, Гибискус</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">350 ₽</span>
+                    <span class="item-volume">0.5 л</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Дикие шишки</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">450 ₽</span>
+                    <span class="item-volume">0.5 л</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Дикий чай</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">650 ₽</span>
+                    <span class="item-volume">0.5 л</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Мёд, лимон, мята</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">50 ₽</span>
+                    <span class="item-volume"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- КОКТЕЙЛИ -->
+    <div class="category">
+        <h2>Коктейли</h2>
+        <div class="items-grid">
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Молочный коктейль</div>
+                    <div class="item-desc">Мороженое + молоко + чокопай / oreo</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">450 ₽</span>
+                    <span class="item-volume">0.5 л</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Дикий молочник</div>
+                    <div class="item-desc">Протеиновый молочный коктейль</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">450 ₽</span>
+                    <span class="item-volume">0.5 л</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- СНЕКИ -->
+    <div class="category">
+        <h2>Снеки</h2>
+        <div class="items-grid">
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Суджук</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">250 ₽</span>
+                    <span class="item-volume">50 г</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Арахис соленый</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">150 ₽</span>
+                    <span class="item-volume">65 г</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Фисташки</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">300 ₽</span>
+                    <span class="item-volume">90 г</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Курица сушеная</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">250 ₽</span>
+                    <span class="item-volume">25 г</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Говядина сушеная</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">250 ₽</span>
+                    <span class="item-volume">25 г</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Оленина сушеная</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">250 ₽</span>
+                    <span class="item-volume">25 г</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРОХЛАДИТЕЛЬНЫЕ НАПИТКИ -->
+    <div class="category">
+        <h2>Прохладительные напитки</h2>
+        <div class="items-grid">
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Добрый кола</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">150 ₽</span>
+                    <span class="item-volume">0.3</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Добрый кола б/с</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">150 ₽</span>
+                    <span class="item-volume">0.3</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Добрый апельсин</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">150 ₽</span>
+                    <span class="item-volume">0.3</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Биттер лимон</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">150 ₽</span>
+                    <span class="item-volume">0.33</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Бёрн Оригинал</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">170 ₽</span>
+                    <span class="item-volume">0.45</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-info">
+                    <div class="item-name">Вода (газ/негаз)</div>
+                </div>
+                <div class="price-volume">
+                    <span class="item-price">50 ₽</span>
+                    <span class="item-volume">0.5</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="back-button">
+        <a href="index.html" class="back-link">← Вернуться на главную</a>
+    </div>
+</div>
+
+<div class="footer-note">
+    <p>© 2026 Дикий Юг. Все права защищены. | <span class="privacy-link" id="privacyLinkMenu">Политика конфиденциальности</span></p>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ -->
+<div id="privacyModalMenu" class="privacy-modal">
+    <div class="privacy-modal-content">
+        <span class="close-privacy">&times;</span>
+        <h3>Политика конфиденциальности</h3>
+        <h4>1. Общие положения</h4>
+        <p>Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, предпринимаемые кальянной «Дикий Юг».</p>
+        <h4>2. Какие данные мы собираем</h4>
+        <p>При бронировании столика через форму на сайте мы собираем следующие персональные данные:</p>
+        <ul><li>Ваше имя</li><li>Номер телефона</li><li>Дата и время бронирования</li><li>Количество гостей</li></ul>
+        <h4>3. Как мы используем ваши данные</h4>
+        <p>Ваши персональные данные используются исключительно для подтверждения бронирования столика, связи с вами по вопросам бронирования и уточнения деталей визита.</p>
+        <h4>4. Как мы защищаем ваши данные</h4>
+        <p>Мы принимаем необходимые организационные и технические меры для защиты вашей персональной информации от неправомерного доступа, уничтожения, изменения, блокирования, копирования, распространения.</p>
+        <h4>5. Передача данных третьим лицам</h4>
+        <p>Ваши персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством Российской Федерации.</p>
+        <h4>6. Ваши права</h4>
+        <p>Вы имеете право на получение информации, касающейся обработки ваших персональных данных, а также на их уточнение, блокирование или уничтожение в случае, если данные являются неполными, устаревшими или полученными незаконно.</p>
+        <h4>7. Контактная информация</h4>
+        <p>По всем вопросам, связанным с обработкой персональных данных, вы можете обратиться по телефону: <a href="tel:+79182073111" style="color:#d4af37;">+7 (918) 207-31-11</a></p>
+        <h4>8. Изменение политики конфиденциальности</h4>
+        <p>Мы оставляем за собой право вносить изменения в настоящую политику конфиденциальности. Актуальная версия всегда доступна на нашем сайте.</p>
+        <p style="margin-top: 1rem; text-align: center; font-size: 0.8rem;">Дата последнего обновления: 01.05.2026</p>
+    </div>
+</div>
+
+<script>
+    // Клик по логотипу -> на главную
+    document.getElementById('scrollTopBtn')?.addEventListener('click', () => {
+        window.location.href = 'index.html';
+    });
+
+    // Модальное окно политики конфиденциальности
+    const privacyLink = document.getElementById('privacyLinkMenu');
+    const privacyModal = document.getElementById('privacyModalMenu');
+    const closePrivacy = document.querySelector('.close-privacy');
+
+    privacyLink?.addEventListener('click', () => {
+        privacyModal.style.display = 'flex';
+    });
+
+    closePrivacy?.addEventListener('click', () => {
+        privacyModal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+        if (e.target === privacyModal) {
+            privacyModal.style.display = 'none';
+        }
+    });
+</script>
+
+</body>
+</html>
